@@ -1,0 +1,230 @@
+= NHS Security Risk Assessment
+:toc:
+:source-highlighter: rouge
+:icons: font
+:table-caption!:
+:linkattrs:
+
+== Assets
+
+.Assets Overview
+[cols="1,2", options="header"]
+|===
+| Asset ID | Asset Name
+
+| [[asset_patient]] 1| Patient/Personal Details
+| [[asset_ehr]] 2| Electronic Health Passport Medical History
+| [[asset_research]] 3| Research and Clinical Information
+| [[asset_medical_devices]] 4| Medical Devices
+| [[asset_financial]] 5| Financial Reports
+| [[asset_reputation]] 6| Reputation and Publicity
+| [[asset_clinical_apps]] 7| Clinical Applications
+| [[asset_email]] 8| Email Systems
+| [[asset_middleware]] 9| Middleware Integrations
+| [[asset_third_party]] 10| Third Party Companies and Contractors
+| [[asset_wireless]] 11| Wireless Access Points or WAN
+| [[asset_network]] 12| Private Networking Infrastructure
+| [[asset_staff]] 13| Doctors, Staff, Nurses
+| [[asset_appointment]] 14| Appointment Scheduling Systems
+| [[asset_legacy]] 15| Legacy Operating Systems
+| [[asset_ir_teams]] 16| Incident Response Teams
+| [[asset_government]] 17| Government Boards
+| [[asset_data_centers]] 18| Data Centers Hosting NHS Data
+|===
+
+== Threats and Vulnerabilities
+
+=== Patient/Personal Details
+
+.Threats and Vulnerabilities for Patient/Personal Details
+[cols="1,3", options="header"]
+|===
+| Threat | Associated Vulnerabilities
+
+| Ransomware Encrypting Records
+a|
+* [[vuln_ransomware_encryption]] Lack of encryption for stored data
+* [[vuln_unpatched_systems]] Unpatched systems
+* [[vuln_no_backups]] No recent backups
+
+| Unauthorized Insider Access
+a|
+* [[vuln_broad_permissions]] Overly broad access permissions
+* [[vuln_shared_credentials]] Shared credentials
+* [[vuln_no_rbac]] No role-based access control
+
+| Accidental Disclosure
+a|
+* [[vuln_no_dlp]] Absence of Data Loss Prevention
+* [[vuln_no_email_filtering]] No email filtering systems
+* [[vuln_no_user_training]] Lack of user training
+
+| External Data Theft by Hackers
+a|
+* [[vuln_weak_auth]] Weak authentication protocols
+* [[vuln_no_mfa]] No multi-factor authentication
+* [[vuln_no_segmentation]] Inadequate network segmentation
+|===
+
+=== Electronic Health Passport Medical History
+
+.Threats and Vulnerabilities for Electronic Health Passport
+[cols="1,3", options="header"]
+|===
+| Threat | Associated Vulnerabilities
+
+| Alteration of Records
+a|
+* [[vuln_no_integrity_checks]] No integrity checks (hashing)
+* [[vuln_no_version_control]] No version control
+* [[vuln_no_audit_trails]] Lack of audit trails
+
+| Identity Theft Using Stolen Details
+a|
+* [[vuln_insecure_apis]] Insecure APIs
+* [[vuln_unencrypted_transmission]] Unencrypted data transmission
+* [[vuln_weak_session]] Weak session management
+
+| Denial-of-Service
+a|
+* [[vuln_no_redundancy]] Lack of redundancy
+* [[vuln_no_failover]] No failover systems
+* [[vuln_inadequate_bandwidth]] Inadequate bandwidth provisioning
+|===
+
+=== Research and Clinical Information
+
+.Threats and Vulnerabilities for Research and Clinical Information
+[cols="1,3", options="header"]
+|===
+| Threat | Associated Vulnerabilities
+
+| Intellectual Property Theft
+a|
+* [[vuln_unsecured_platforms]] Unsecured collaboration platforms
+* [[vuln_no_access_control]] No access control for sensitive research data
+* [[vuln_weak_auth_research]] Weak authentication for research systems
+
+| Data Leakage During Collaboration
+a|
+* [[vuln_poor_endpoint]] Poor endpoint protection
+* [[vuln_unencrypted_sharing]] Unencrypted data sharing
+* [[vuln_no_dlp_research]] No data loss prevention
+
+| Malware Causing Data Corruption
+a|
+* [[vuln_no_av]] No antivirus protection
+* [[vuln_unpatched_research]] Unpatched research systems
+* [[vuln_weak_config]] Weak security configurations
+|===
+
+// This is a basic concept we should continue on with the rest of them...
+// Medical Devices, Financial Reports, Reputation and Publicity, etc.
+
+== Impact, Likelihood and Existing Controls
+
+=== Patient/Personal Details Related
+
+[[vuln_ransomware_encryption]]
+.Ransomware Encrypting Records - Lack of encryption for stored data
+[cols="1,2,2,2", options="header"]
+|===
+| Impact | Likelihood | Existing Controls
+
+| High - Complete loss of data availability, potential permanent data loss, treatment delays
+| Medium - Regular ransomware attacks targeting healthcare organizations
+| Basic antivirus software, manual backup processes, network segmentation (partial)
+
+|===
+
+[[vuln_unpatched_systems]]
+.Ransomware Encrypting Records - Unpatched systems
+[cols="1,2,2,2", options="header"]
+|===
+| Impact | Likelihood | Existing Controls
+
+| High - System compromise, data encryption, operational disruption
+| High - Known vulnerabilities in unpatched systems are actively exploited
+| Manual patch management process, limited vulnerability scanning
+
+|===
+
+[[vuln_broad_permissions]]
+.Unauthorized Insider Access - Overly broad access permissions
+[cols="1,2,2,2", options="header"]
+|===
+| Impact | Likelihood | Existing Controls
+
+| High - Privacy breach, data manipulation, regulatory violations
+| Medium - Historical incidents of insider threats in healthcare
+| Basic user access reviews, login auditing
+
+|===
+
+
+
+=== Electronic Health Passport Related
+
+[[vuln_no_integrity_checks]]
+.Alteration of Records - No integrity checks (hashing)
+[cols="1,2,2,2", options="header"]
+|===
+| Impact | Likelihood | Existing Controls
+
+| Critical - Incorrect treatment decisions, patient harm, legal liability
+| Medium - Increasing sophistication of integrity attacks
+| Basic access controls, system logs
+
+|===
+
+// Continue with remaining vulnerabilities for all assets...
+
+== Risk Ratings and Recommended Actions
+
+=== Patient/Personal Details Related
+
+[[vuln_ransomware_encryption_actions]]
+.Ransomware Encrypting Records - Lack of encryption for stored data
+[cols="1,2,2", options="header"]
+|===
+| Risk Rating | Recommended Actions | Owner
+
+| High
+|
+* Implement full disk encryption for all stored data
+* Establish automated backup procedures with offline copies
+* Deploy advanced endpoint protection with ransomware detection
+| IT Security Team
+
+|===
+
+[[vuln_unpatched_systems_actions]]
+.Ransomware Encrypting Records - Unpatched systems
+[cols="1,2,2", options="header"]
+|===
+| Risk Rating | Recommended Actions | Owner
+
+| High
+|
+* Implement automated patch management system
+* Establish regular vulnerability scanning and remediation
+* Create patching schedule for critical systems
+| Systems Administration Team
+
+|===
+
+[[vuln_broad_permissions_actions]]
+.Unauthorized Insider Access - Overly broad access permissions
+[cols="1,2,2", options="header"]
+|===
+| Risk Rating | Recommended Actions | Owner
+
+| High
+|
+* Implement role-based access control (RBAC)
+* Conduct quarterly access reviews
+* Apply principle of least privilege
+| Information Governance Team
+
+|===
+
